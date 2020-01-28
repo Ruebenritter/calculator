@@ -1736,6 +1736,20 @@ ViewMode StandardCalculatorViewModel::GetCalculatorMode()
     return ViewMode::Programmer;
 }
 
+void StandardCalculatorViewModel::IsUnsigned::set(bool isUnsigned)
+{
+    if (m_isUnsigned != isUnsigned)
+    {
+        m_isUnsigned = isUnsigned;
+        RaisePropertyChanged(L"IsUnsigned");
+
+        if (isUnsigned)
+            ButtonPressed->Execute(NumbersAndOperatorsEnum::Unsigned);
+        else
+            ButtonPressed->Execute(NumbersAndOperatorsEnum::Signed);
+    }
+}
+
 void StandardCalculatorViewModel::ValueBitLength::set(CalculatorApp::ViewModel::Common::BitLength value)
 {
     if (m_valueBitLength != value)

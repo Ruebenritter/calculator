@@ -112,10 +112,24 @@ namespace CalculatorApp
                     }
                 }
             }
-            static property Platform::String
-                ^ IsBitFlipCheckedPropertyName { Platform::String ^ get() { return Platform::StringReference(L"IsBitFlipChecked"); } }
+            static property Platform::String ^ IsBitFlipCheckedPropertyName
+            {
+                Platform::String ^ get()
+                {
+                    return Platform::StringReference(L"IsBitFlipChecked");
+                }
+            }
 
-                property CalculatorApp::ViewModel::Common::BitLength ValueBitLength
+            property bool IsUnsigned
+            {
+                bool get()
+                {
+                    return m_isUnsigned;
+                }
+                void set(bool isUnsigned);
+            }
+
+            property CalculatorApp::ViewModel::Common::BitLength ValueBitLength
             {
                 CalculatorApp::ViewModel::Common::BitLength get()
                 {
@@ -192,10 +206,15 @@ namespace CalculatorApp
                     }
                 }
             }
-            static property Platform::String
-                ^ IsProgrammerPropertyName { Platform::String ^ get() { return Platform::StringReference(L"IsProgrammer"); } }
+            static property Platform::String ^ IsProgrammerPropertyName
+            {
+                Platform::String ^ get()
+                {
+                    return Platform::StringReference(L"IsProgrammer");
+                }
+            }
 
-                property bool IsEditingEnabled
+            property bool IsEditingEnabled
             {
                 bool get()
                 {
@@ -244,7 +263,8 @@ namespace CalculatorApp
                 }
             }
 
-            property CalculatorApp::ViewModel::Snapshot::StandardCalculatorSnapshot ^ Snapshot {
+            property CalculatorApp::ViewModel::Snapshot::StandardCalculatorSnapshot ^ Snapshot
+            {
                 CalculatorApp::ViewModel::Snapshot::StandardCalculatorSnapshot ^ get();
                 void set(CalculatorApp::ViewModel::Snapshot::StandardCalculatorSnapshot ^ snapshot);
             };
@@ -293,6 +313,7 @@ namespace CalculatorApp
             bool IsOperator(CalculationManager::Command cmdenum);
             void SetMemorizedNumbersString();
             void ResetRadixAndUpdateMemory(bool resetRadix);
+            void ResetDisplay();
 
             void SetPrecision(int32_t precision);
             void UpdateMaxIntDigits()
@@ -348,6 +369,7 @@ namespace CalculatorApp
             bool m_isRtlLanguage;
             bool m_operandUpdated;
             bool m_isLastOperationHistoryLoad;
+            bool m_isUnsigned;
             CalculatorApp::ViewModel::Common::BitLength m_valueBitLength;
             Platform::String ^ m_selectedExpressionLastData;
             Common::DisplayExpressionToken ^ m_selectedExpressionToken;

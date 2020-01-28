@@ -110,6 +110,18 @@ void CCalcEngine::ProcessCommand(OpCode wParam)
 
 void CCalcEngine::ProcessCommandWorker(OpCode wParam)
 {
+    int nx, ni;
+    std::wstring_view maxValStr;
+
+    if (m_fUnsignedMode)
+    {
+        maxValStr = m_maxUnsignedValueStrings[m_numwidth];
+    }
+    else
+    {
+        maxValStr = m_maxDecimalValueStrings[m_numwidth];
+    }
+
     // Save the last command.  Some commands are not saved in this manor, these
     // commands are:
     // Inv, Deg, Rad, Grad, Stat, FE, MClear, Back, and Exp.  The excluded
@@ -150,9 +162,9 @@ void CCalcEngine::ProcessCommandWorker(OpCode wParam)
     if (m_bRecord)
     {
         if (IsBinOpCode(wParam) || IsUnaryOpCode(wParam) || IsOpInRange(wParam, IDC_FE, IDC_MMINUS) || IsOpInRange(wParam, IDC_OPENP, IDC_CLOSEP)
-            || IsOpInRange(wParam, IDM_HEX, IDM_BIN) || IsOpInRange(wParam, IDM_QWORD, IDM_BYTE) || IsOpInRange(wParam, IDM_DEG, IDM_GRAD)
-            || IsOpInRange(wParam, IDC_BINEDITSTART, IDC_BINEDITEND) || (IDC_INV == wParam) || (IDC_SIGN == wParam && 10 != m_radix) || (IDC_RAND == wParam)
-            || (IDC_EULER == wParam))
+            || IsOpInRange(wParam, IDM_HEX, IDM_BIN) || IsOpInRange(wParam, IDM_QWORD, IDM_BYTE) || IsOpInRange(wParam, IDM_SIGNED, IDM_UNSIGNED)
+            || IsOpInRange(wParam, IDM_DEG, IDM_GRAD) || IsOpInRange(wParam, IDC_BINEDITSTART, IDC_BINEDITEND) || (IDC_INV == wParam)
+            || (IDC_SIGN == wParam && 10 != m_radix) || (IDC_RAND == wParam) || (IDC_EULER == wParam))
         {
             m_bRecord = false;
             m_currentVal = m_input.ToRational(m_radix, m_precision);
@@ -186,7 +198,7 @@ void CCalcEngine::ProcessCommandWorker(OpCode wParam)
             return;
         }
 
-        if (!m_input.TryAddDigit(iValue, m_radix, m_fIntegerMode, GetMaxDecimalValueString(), m_dwWordBitWidth, m_cIntDigitsSav))
+        if (!m_input.TryAddDigit(iValue, m_radix, m_fIntegerMode, maxValStr, m_dwWordBitWidth, m_cIntDigitsSav))
         {
             HandleErrorCommand(wParam);
             HandleMaxDigitsReached();
@@ -546,7 +558,7 @@ void CCalcEngine::ProcessCommandWorker(OpCode wParam)
             m_HistoryCollector.CompleteEquation(groupedString);
 
             m_lastVal = m_currentVal;
-            m_nPrevOpCode = 0; 
+            m_nPrevOpCode = 0;
             m_precedenceOpCount = 0;
         }
 
@@ -690,6 +702,15 @@ void CCalcEngine::ProcessCommandWorker(OpCode wParam)
         SetRadixTypeAndNumWidth((RadixType)-1, (NUM_WIDTH)(wParam - IDM_QWORD));
         break;
 
+    case IDM_SIGNED:
+        m_fUnsignedMode = false;
+        SetRadixTypeAndNumWidth((RADIX_TYPE)-1, (NUM_WIDTH)-1);
+        break;
+    case IDM_UNSIGNED:
+        m_fUnsignedMode = true;
+        SetRadixTypeAndNumWidth((RADIX_TYPE)-1, (NUM_WIDTH)-1);
+        break;
+
     case IDM_DEG:
     case IDM_RAD:
     case IDM_GRAD:
@@ -700,7 +721,7 @@ void CCalcEngine::ProcessCommandWorker(OpCode wParam)
     {
         if (m_bRecord)
         {
-            if (m_input.TryToggleSign(m_fIntegerMode, GetMaxDecimalValueString()))
+            if (m_input.TryToggleSign(m_fIntegerMode, maxValStr))
             {
                 DisplayNum();
             }
@@ -1176,7 +1197,7 @@ wstring CCalcEngine::GetStringForDisplay(Rational const& rat, uint32_t radix)
         {
             uint64_t w64Bits = tempRat.ToUInt64_t();
             bool fMsb = ((w64Bits >> (m_dwWordBitWidth - 1)) & 1);
-            if ((radix == 10) && fMsb)
+            if ((radix == 10) && fMsb && !m_fUnsignedMode)
             {
                 // If high bit is set, then get the decimal number in negative 2's complement form.
                 tempRat = -((tempRat ^ GetChopNumber()) + 1);
