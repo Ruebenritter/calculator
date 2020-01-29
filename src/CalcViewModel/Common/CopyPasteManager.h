@@ -30,6 +30,12 @@ namespace CalculatorApp::ViewModel::Common
             CalculatorApp::ViewModel::Common::CategoryGroupType modeType,
             CalculatorApp::ViewModel::Common::NumberBase programmerNumberBase,
             CalculatorApp::ViewModel::Common::BitLength bitLengthType);
+        static Windows::Foundation::IAsyncOperation<Platform::String ^> ^ GetStringToPaste(
+            CalculatorApp::ViewModel::Common::ViewMode mode,
+            CalculatorApp::ViewModel::Common::CategoryGroupType modeType,
+            CalculatorApp::ViewModel::Common::NumberBase programmerNumberBase,
+            CalculatorApp::ViewModel::Common::BitLength bitLengthType,
+            bool unsignedMode);
         static bool HasStringToPaste();
         static bool IsErrorMessage(Platform::String ^ message);
         static property unsigned int MaxPasteableLength
@@ -98,11 +104,25 @@ namespace CalculatorApp::ViewModel::Common
                 CalculatorApp::ViewModel::Common::CategoryGroupType modeType,
                 CalculatorApp::ViewModel::Common::NumberBase programmerNumberBase,
                 CalculatorApp::ViewModel::Common::BitLength bitLengthType);
+        static Platform::String
+            ^ ValidatePasteExpression(
+                Platform::String ^ pastedText,
+                CalculatorApp::ViewModel::Common::ViewMode mode,
+                CalculatorApp::ViewModel::Common::CategoryGroupType modeType,
+                CalculatorApp::ViewModel::Common::NumberBase programmerNumberBase,
+                CalculatorApp::ViewModel::Common::BitLength bitLengthType,
+                bool unsignedMode);
         static CopyPasteMaxOperandLengthAndValue GetMaxOperandLengthAndValue(
             CalculatorApp::ViewModel::Common::ViewMode mode,
             CalculatorApp::ViewModel::Common::CategoryGroupType modeType,
             CalculatorApp::ViewModel::Common::NumberBase programmerNumberBase,
             CalculatorApp::ViewModel::Common::BitLength bitLengthType);
+        static CopyPasteMaxOperandLengthAndValue GetMaxOperandLengthAndValue(
+            CalculatorApp::ViewModel::Common::ViewMode mode,
+            CalculatorApp::ViewModel::Common::CategoryGroupType modeType,
+            CalculatorApp::ViewModel::Common::NumberBase programmerNumberBase,
+            CalculatorApp::ViewModel::Common::BitLength bitLengthType,
+            bool unsignedMode);
         static Windows::Foundation::Collections::IVector<
             Platform::String ^> ^ ExtractOperands(Platform::String ^ pasteExpression, CalculatorApp::ViewModel::Common::ViewMode mode);
         static bool ExpressionRegExMatch(
@@ -111,6 +131,13 @@ namespace CalculatorApp::ViewModel::Common
             CalculatorApp::ViewModel::Common::CategoryGroupType modeType,
             CalculatorApp::ViewModel::Common::NumberBase programmerNumberBase,
             CalculatorApp::ViewModel::Common::BitLength bitLengthType);
+        static bool ExpressionRegExMatch(
+            Windows::Foundation::Collections::IVector<Platform::String ^> ^ operands,
+            CalculatorApp::ViewModel::Common::ViewMode mode,
+            CalculatorApp::ViewModel::Common::CategoryGroupType modeType,
+            CalculatorApp::ViewModel::Common::NumberBase programmerNumberBase,
+            CalculatorApp::ViewModel::Common::BitLength bitLengthType,
+            bool unsignedMode);
         static Platform::String ^ SanitizeOperand(Platform::String ^ operand);
         static Platform::String ^ RemoveUnwantedCharsFromString(Platform::String ^ input);
         static Platform::IBox<unsigned long long int> ^ TryOperandToULL(Platform::String ^ operand, CalculatorApp::ViewModel::Common::NumberBase numberBase);
