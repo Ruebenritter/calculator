@@ -70,25 +70,14 @@ void CopyPasteManager::CopyToClipboard(String ^ stringToCopy)
     Clipboard::SetContentWithOptions(dataPackage, nullptr);
 }
 
-IAsyncOperation<
-    String
-    ^> ^ CopyPasteManager::GetStringToPaste(
-        ViewMode mode,
-        CategoryGroupType modeType,
-        NumberBase programmerNumberBase,
-        BitLength bitLengthType)
+IAsyncOperation<String ^>
+    ^ CopyPasteManager::GetStringToPaste(ViewMode mode, CategoryGroupType modeType, NumberBase programmerNumberBase, BitLength bitLengthType)
 {
     return GetStringToPaste(mode, modeType, programmerNumberBase, bitLengthType, false);
 }
 
-IAsyncOperation<
-    String
-    ^> ^ CopyPasteManager::GetStringToPaste(
-        ViewMode mode,
-        CategoryGroupType modeType,
-        NumberBase programmerNumberBase,
-        BitLength bitLengthType,
-        bool unsignedMode)
+IAsyncOperation<String ^>
+    ^ CopyPasteManager::GetStringToPaste(ViewMode mode, CategoryGroupType modeType, NumberBase programmerNumberBase, BitLength bitLengthType, bool unsignedMode)
 {
     // Retrieve the text in the clipboard
     auto dataPackageView = Clipboard::GetContent();
@@ -98,14 +87,15 @@ IAsyncOperation<
     //-- add support to allow pasting for expressions like .2 , -.2
     //-- add support to allow pasting for expressions like 1.3e12(as of now we allow 1.3e+12)
 
-    return create_async([dataPackageView, mode, modeType, programmerNumberBase, bitLengthType, unsignedMode] {
-        return create_task(dataPackageView->GetTextAsync(::StandardDataFormats::Text))
-            .then(
-                [mode, modeType, programmerNumberBase, bitLengthType, unsignedMode](String ^ pastedText) {
-                    return ValidatePasteExpression(pastedText, mode, modeType, programmerNumberBase, bitLengthType, unsignedMode);
-                },
-                task_continuation_context::use_arbitrary());
-    });
+    return create_async(
+        [dataPackageView, mode, modeType, programmerNumberBase, bitLengthType, unsignedMode]
+        {
+            return create_task(dataPackageView->GetTextAsync(::StandardDataFormats::Text))
+                .then(
+                    [mode, modeType, programmerNumberBase, bitLengthType, unsignedMode](String ^ pastedText)
+                    { return ValidatePasteExpression(pastedText, mode, modeType, programmerNumberBase, bitLengthType, unsignedMode); },
+                    task_continuation_context::use_arbitrary());
+        });
 }
 
 bool CopyPasteManager::HasStringToPaste()
@@ -113,8 +103,7 @@ bool CopyPasteManager::HasStringToPaste()
     return Clipboard::GetContent()->Contains(StandardDataFormats::Text);
 }
 
-String
-    ^ CopyPasteManager::ValidatePasteExpression(String ^ pastedText, ViewMode mode, NumberBase programmerNumberBase, BitLength bitLengthType)
+String ^ CopyPasteManager::ValidatePasteExpression(String ^ pastedText, ViewMode mode, NumberBase programmerNumberBase, BitLength bitLengthType)
 {
     return ValidatePasteExpression(pastedText, mode, NavCategoryStates::GetGroupType(mode), programmerNumberBase, bitLengthType, false);
 }
@@ -395,11 +384,8 @@ bool CopyPasteManager::ExpressionRegExMatch(
     return expMatched;
 }
 
-CopyPasteMaxOperandLengthAndValue CopyPasteManager::GetMaxOperandLengthAndValue(
-    ViewMode mode,
-    CategoryGroupType modeType,
-    NumberBase programmerNumberBase,
-    BitLength bitLengthType)
+CopyPasteMaxOperandLengthAndValue
+CopyPasteManager::GetMaxOperandLengthAndValue(ViewMode mode, CategoryGroupType modeType, NumberBase programmerNumberBase, BitLength bitLengthType)
 {
     return GetMaxOperandLengthAndValue(mode, modeType, programmerNumberBase, bitLengthType, false);
 }
