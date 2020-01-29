@@ -20,14 +20,14 @@
     <Grid x:Name="ProgrammerDisplay">
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="2*"
-                    MaxWidth="160"/>
+                              MaxWidth="160"/>
             <ColumnDefinition Width="0.01*"/>
             <ColumnDefinition Width="2*"
-                    MaxWidth="160"/>
+                              MaxWidth="160"/>
             <ColumnDefinition Width="1*"
-                    MaxWidth="80"/>
+                              MaxWidth="80"/>
             <ColumnDefinition Width="1*"
-                    MaxWidth="80"/>
+                              MaxWidth="80"/>
         </Grid.ColumnDefinitions>
 
         <VisualStateManager.VisualStateGroups>
@@ -35,13 +35,13 @@
                 <VisualState x:Name="MinSizeLayout">
                     <VisualState.StateTriggers>
                         <AdaptiveTrigger MinWindowHeight="{StaticResource AppMinWindowHeight}"
-                                MinWindowWidth="{StaticResource AppMinWindowWidth}"/>
+                                         MinWindowWidth="{StaticResource AppMinWindowWidth}"/>
                     </VisualState.StateTriggers>
                 </VisualState>
                 <VisualState x:Name="DefaultLayout">
                     <VisualState.StateTriggers>
                         <AdaptiveTrigger MinWindowHeight="0"
-                                MinWindowWidth="0"/>
+                                         MinWindowWidth="0"/>
                     </VisualState.StateTriggers>
                 </VisualState>
             </VisualStateGroup>
@@ -57,6 +57,10 @@
                                 Value="False"/>
                         <Setter Target="ByteButton.IsEnabled"
                                 Value="False"/>
+                        <Setter Target="SignedButton.IsEnabled"
+                                Value="False"/>
+                        <Setter Target="UnsignedButton.IsEnabled"
+                                Value="False"/>
                     </VisualState.Setters>
                 </VisualState>
             </VisualStateGroup>
@@ -66,9 +70,9 @@
               AutomationProperties.Name="{utils:ResourceString Name=InputModeSelectionGroup/[using:Windows.UI.Xaml.Automation]AutomationProperties/Name}">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="1*"
-                        MaxWidth="80"/>
+                                  MaxWidth="80"/>
                 <ColumnDefinition Width="1*"
-                        MaxWidth="80"/>
+                                  MaxWidth="80"/>
             </Grid.ColumnDefinitions>
 
             <RadioButton x:Name="FullKeypad"
@@ -93,9 +97,9 @@
               AutomationProperties.HeadingLevel="Level1">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="1*"
-                        MaxWidth="80"/>
+                                  MaxWidth="80"/>
                 <ColumnDefinition Width="1*"
-                        MaxWidth="80"/>
+                                  MaxWidth="80"/>
             </Grid.ColumnDefinitions>
             <Button x:Name="QwordButton"
                     x:Uid="qwordButton"
