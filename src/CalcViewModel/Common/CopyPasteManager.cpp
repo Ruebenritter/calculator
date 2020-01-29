@@ -341,6 +341,12 @@ bool CopyPasteManager::ExpressionRegExMatch(
 
         if (operandMatched)
         {
+            if (unsignedMode && IsOperandNegative(operand))
+            {
+                expMatched = false;
+                break;
+            }
+
             // Remember the sign of the operand
             bool isNegativeValue = operand->Data()[0] == L'-';
 
@@ -471,6 +477,13 @@ CopyPasteMaxOperandLengthAndValue CopyPasteManager::GetMaxOperandLengthAndValue(
     res.maxLength = defaultMaxOperandLength;
     res.maxValue = defaultMaxValue;
     return res;
+}
+
+bool CopyPasteManager::IsOperandNegative(Platform::String ^ operand)
+{
+    const wstring negativePrefix = L"-";
+    wstring operandWstring = wstring(operand->Data());
+    return (operandWstring.compare(0, negativePrefix.length(), negativePrefix) == 0);
 }
 
 Platform::String ^ CopyPasteManager::SanitizeOperand(Platform::String ^ operand)

@@ -142,6 +142,7 @@ public
             CalculatorApp::ViewModel::Common::NumberBase programmerNumberBase,
             CalculatorApp::ViewModel::Common::BitLength bitLengthType,
             bool unsignedMode);
+        static bool IsOperandNegative(Platform::String ^ operand);
         static Platform::String ^ SanitizeOperand(Platform::String ^ operand);
         static Platform::String ^ RemoveUnwantedCharsFromString(Platform::String ^ input);
         static Platform::IBox<unsigned long long int> ^ TryOperandToULL(Platform::String ^ operand, CalculatorApp::ViewModel::Common::NumberBase numberBase);
